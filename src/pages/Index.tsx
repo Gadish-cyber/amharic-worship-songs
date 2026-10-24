@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 const MotionButton = motion.create(Button);
 
 export default function Index() {
-  const { recentSongs, popularSongs, toggleFavorite } = useSongs();
+  const { recentSongs, popularSongs, toggleFavorite, loading, songs } = useSongs();
   const navigate = useNavigate();
 
   return (
@@ -24,7 +24,7 @@ export default function Index() {
           ዝማሬ ለእግዚአብሔር
         </h1>
         <p className="mt-1 font-ethiopic text-sm text-muted-foreground">
-          የአማርኛ ወንጌል መዝሙሮች
+          {loading ? "በመጫን ላይ…" : `${songs.length.toLocaleString()} መዝሙሮች በስልክዎ ውስጥ`}
         </p>
       </motion.div>
 

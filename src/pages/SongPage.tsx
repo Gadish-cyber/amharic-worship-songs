@@ -10,7 +10,7 @@ import { toast } from "sonner";
 export default function SongPage() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
-  const { getSongById, toggleFavorite } = useSongs();
+  const { getSongById, toggleFavorite, loading } = useSongs();
   const { settings, update } = useSettings();
   const song = getSongById(Number(id));
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -25,6 +25,14 @@ export default function SongPage() {
     }, 30);
     return () => clearInterval(interval);
   }, [autoScroll, settings.autoScrollSpeed]);
+
+  if (loading) {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-background">
+        <p className="font-ethiopic text-muted-foreground">ይጫናል…</p>
+      </div>
+    );
+  }
 
   if (!song) {
     return (
@@ -77,7 +85,8 @@ export default function SongPage() {
           {song.title}
         </motion.h1>
         <p className="mt-1 font-ethiopic text-sm text-muted-foreground">
-          {song.artist} · {song.category}
+          {song.artist}
+          {song.year ? ` · ${song.year}` : ""}
         </p>
 
         {/* Actions */}

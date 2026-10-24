@@ -1,3 +1,5 @@
+import { BookOpen, Cross, Music2, Sparkles, Users } from "lucide-react";
+
 export interface Song {
   id: number;
   title: string;
@@ -9,11 +11,11 @@ export interface Song {
 }
 
 export const categories = [
-  { name: "Worship", amharic: "አምልኮ", icon: "🙏" },
-  { name: "Praise", amharic: "ምስጋና", icon: "🎵" },
-  { name: "Choir", amharic: "መዘምራን", icon: "🎶" },
-  { name: "Youth", amharic: "ወጣቶች", icon: "✨" },
-  { name: "Old Mezmur", amharic: "የቆዩ መዝሙሮች", icon: "📖" },
+  { name: "Worship", amharic: "አምልኮ", icon: Cross },
+  { name: "Praise", amharic: "ምስጋና", icon: Music2 },
+  { name: "Choir", amharic: "መዘምራን", icon: Users },
+  { name: "Youth", amharic: "ወጣቶች", icon: Sparkles },
+  { name: "Old Mezmur", amharic: "የቆዩ መዝሙሮች", icon: BookOpen },
 ];
 
 export const songsData: Song[] = [

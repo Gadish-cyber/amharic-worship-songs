@@ -1,7 +1,8 @@
 import { useParams, useNavigate } from "react-router-dom";
 import { useSongs } from "@/hooks/useSongs";
 import { useSettings } from "@/hooks/useSettings";
-import { ArrowLeft, Heart, Copy, Share2, Minus, Plus } from "lucide-react";
+import { ArrowLeft, Heart, Copy, Share2, Minus, Plus, Play, Pause } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
@@ -121,14 +122,18 @@ export default function SongPage() {
 
       {/* Auto-scroll FAB */}
       <div className="fixed bottom-20 right-4 z-20">
-        <button
+        <Button
+          variant={autoScroll ? "default" : "outline"}
+          title={autoScroll ? "Pause auto-scroll" : "Start auto-scroll"}
+          aria-pressed={autoScroll}
           onClick={() => setAutoScroll(!autoScroll)}
           className={`press-scale rounded-full px-4 py-2.5 text-xs font-medium shadow-lg transition-colors ${
             autoScroll ? "bg-primary text-primary-foreground" : "border border-border bg-card text-foreground"
           }`}
         >
-          <span className="font-ethiopic">{autoScroll ? "⏸ ቁም" : "▶ ሩጫ"}</span>
-        </button>
+          {autoScroll ? <Pause size={14} aria-hidden="true" /> : <Play size={14} aria-hidden="true" />}
+          <span className="font-ethiopic">{autoScroll ? "ቁም" : "ሩጫ"}</span>
+        </Button>
       </div>
     </div>
   );

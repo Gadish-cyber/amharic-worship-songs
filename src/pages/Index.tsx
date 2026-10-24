@@ -4,6 +4,9 @@ import SectionHeader from "@/components/SectionHeader";
 import { categories } from "@/data/lyrics";
 import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
+import { Button } from "@/components/ui/button";
+
+const MotionButton = motion.create(Button);
 
 export default function Index() {
   const { recentSongs, popularSongs, toggleFavorite } = useSongs();
@@ -29,19 +32,20 @@ export default function Index() {
       <SectionHeader title="ምድቦች" />
       <div className="mt-3 mb-8 flex gap-3 overflow-x-auto pb-2 scrollbar-none">
         {categories.map((cat, i) => (
-          <motion.button
+          <MotionButton
             key={cat.name}
+             variant="outline"
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ delay: i * 0.05 }}
             onClick={() => navigate(`/category/${cat.name}`)}
-            className="press-scale flex shrink-0 flex-col items-center gap-1.5 rounded-xl border border-border bg-card px-5 py-3 shadow-card"
+             className="press-scale flex h-auto shrink-0 flex-col items-center gap-1.5 rounded-xl border border-border bg-card px-5 py-3 shadow-card [&_svg]:size-5"
           >
-            <span className="text-xl">{cat.icon}</span>
+            <cat.icon aria-hidden="true" className="text-primary" />
             <span className="font-ethiopic text-xs font-medium text-foreground">
               {cat.amharic}
             </span>
-          </motion.button>
+          </MotionButton>
         ))}
       </div>
 
